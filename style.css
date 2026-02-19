@@ -1,0 +1,49 @@
+:root {
+    --jira-blue: #0052CC;
+    --bug-red: #DE350B;
+    --blocker-orange: #FF8B00;
+    --border: #DFE1E6;
+}
+
+body { font-family: sans-serif; background: #f4f5f7; margin: 0; padding: 20px; }
+
+.app-container { 
+    display: grid; 
+    grid-template-columns: 350px 1fr; 
+    gap: 20px; 
+    max-width: 1200px; 
+    margin: auto; 
+}
+
+.action-panel, .feed-section { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+select, input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; box-sizing: border-box; }
+
+#post-btn { 
+    width: 100%; padding: 12px; background: var(--jira-blue); 
+    color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+}
+
+/* Activity Cards */
+.card { 
+    border-left: 5px solid var(--jira-blue); 
+    padding: 15px; margin-bottom: 10px; background: #fafbfc; border-radius: 4px;
+    animation: slideIn 0.3s ease-out;
+}
+.card.bug { border-left-color: var(--bug-red); }
+.card.comment { border-left-color: var(--blocker-orange); }
+
+.card-header { font-size: 12px; color: #6b778c; margin-bottom: 5px; }
+.priority-tag { font-size: 10px; padding: 2px 6px; border-radius: 3px; background: #eee; text-transform: uppercase; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
