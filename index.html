@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" title="Jira Activity Tracker">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <section class="action-panel">
+            <h2>Perform Activity</h2>
+            <div class="form-group">
+                <label>Activity Type</label>
+                <select id="activity-type">
+                    <option value="status">Update Status</option>
+                    <option value="worklog">Log Work Hours</option>
+                    <option value="bug">Create Bug Ticket</option>
+                    <option value="comment">Add Blocker Comment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ticket ID (e.g., DEV-101)</label>
+                <input type="text" id="ticket-id" placeholder="DEV-000">
+            </div>
+
+            <div id="dynamic-inputs">
+                <input type="text" id="extra-info" placeholder="Enter details...">
+            </div>
+
+            <button id="post-btn">Post Activity</button>
+        </section>
+
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2>Activity Stream</h2>
+                <div class="stats">
+                    <span id="bug-count">Bugs: 0</span> | <span id="hours-count">Hours: 0</span>
+                </div>
+            </div>
+            <div id="activity-list">
+                </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
